@@ -1,0 +1,481 @@
+#services {
+    .container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        
+
+        article {
+            @include gradientBackground;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            display: grid;
+            gap: 1.5rem;
+            height: fit-content;
+            width: 26.9rem;
+            transition: all 400ms ease;
+
+            i {
+                font-size: 1.7rem;
+            }
+
+            div {
+                h4 {
+                    margin-bottom: 1rem;
+                }
+            }
+        }  
+    }
+}
+
+.services__projects {
+    margin-top: 6rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.services__project1 {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 29rem;
+    height: 23rem;
+    position: absolute;
+    border-radius: 1rem;
+    left: 50rem;
+    top: 108rem;
+}
+
+.services__project2 {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 29rem;
+    height: 23rem;
+    position: absolute;
+    left: 50rem;
+    top: 136rem;
+}
+
+.services__project3 {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 29rem;
+    height: 23rem;
+    position: absolute;
+    left: 50rem;
+    top: 166rem;
+}
+
+.services__project4 {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    width: 29rem;
+    height: 18rem;
+    position: absolute;
+    left: 50rem;
+    top: 200rem;
+}
+
+.services__project5 {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    width: 29rem;
+    height: 18rem;
+    position: absolute;
+    left: 50rem;
+    bottom: -198.2rem;
+}
+
+.services__project6 {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 29rem;
+    height: 21rem;
+    position: absolute;
+    left: 50rem;
+    top: 314.8rem;
+}
+
+.services__project7 {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 29rem;
+    height: 21rem;
+    position: absolute;
+    left: 50rem;
+    top: 343rem;
+}
+
+.services__project-image {
+    height: 20rem;
+    display: block;
+    border: 1rem solid var(--color-white);
+    overflow: hidden;
+    box-shadow: 0 0 1.6rem var(--color-primary-variant);
+    transition: all 400ms ease;
+}
+
+.services__project-image:hover {
+    box-shadow: none;
+}
+
+.services__project-image img {
+    transform: 0;
+    transition: all 12s ease;
+}
+
+/* 18rem because project image height is 20rem + 1remof border top and bottom */
+.services__project-image:hover img {
+    transform: translateY(calc(-100% + 18rem));
+}
+
+/* ======================= MEDIA QUERIES (MEDIUM DEVICES) ===================== */
+@media screen and (max-width: 1024px) {
+    #services {
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+    
+            article {
+                @include gradientBackground;
+                padding: 1.5rem;
+                border-radius: 1rem;
+                display: grid;
+                gap: 1.5rem;
+                height: fit-content;
+                width: 24rem;
+                transition: all 400ms ease;
+    
+                i {
+                    font-size: 1.7rem;
+                }
+    
+                div {
+                    h4 {
+                        margin-bottom: 1rem;
+                    }
+                }
+            }  
+        }
+    }
+    
+    .services__projects {
+        margin-top: 4rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8rem;
+    }
+    
+    .services__project1 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 25rem;
+        height: 20rem;
+        position: absolute;
+        border-radius: 1rem;
+        left: 30rem;
+        top: 174rem;
+    }
+    
+    .services__project2 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 25rem;
+        height: 20rem;
+        position: absolute;
+        border-radius: 1rem;
+        left: 30rem;
+        top: 203rem;
+    }
+    
+    .services__project3 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 25rem;
+        height: 20rem;
+        position: absolute;
+        border-radius: 1rem;
+        left: 30rem;
+        top: 231rem;
+    }
+    
+    
+    .services__project4 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 25rem;
+        height: 16rem;
+        position: absolute;
+        left: 33rem;
+        bottom: -117.2rem;
+        border-radius: 2rem;
+    }
+    
+    .services__project-image {
+        height: 20rem;
+        display: block;
+        border: 1rem solid var(--color-white);
+        overflow: hidden;
+        box-shadow: 0 0 1.6rem var(--color-primary-variant);
+        transition: all 400ms ease;
+    }
+    
+    .services__project-image:hover {
+        box-shadow: none;
+    }
+    
+    .services__project-image img {
+        transform: 0;
+        transition: all 12s ease;
+    }
+    
+    /* 18rem because project image height is 20rem + 1remof border top and bottom */
+    .services__project-image:hover img {
+        transform: translateY(calc(-100% + 18rem));
+    }
+}
+
+
+
+/* ======================= MEDIA QUERIES (MEDIUM DEVICES x2) ===================== */
+@media screen and (max-width: 897px) {
+        #services {
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+    
+            article {
+                @include gradientBackground;
+                padding: 1.5rem;
+                border-radius: 1rem;
+                display: grid;
+                gap: 1.5rem;
+                height: fit-content;
+                width: 21rem;
+                transition: all 400ms ease;
+    
+                i {
+                    font-size: 1.7rem;
+                }
+    
+                div {
+                    h4 {
+                        margin-bottom: 1rem;
+                    }
+                }
+            }  
+        }
+    }
+    
+    .services__projects {
+        margin-top: 4rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8rem;
+    }
+    
+    .services__project1 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 19rem;
+        height: 35rem;
+        position: absolute;
+        border-radius: 1rem;
+        left: 26rem;
+        top: 125rem;
+    }
+    
+    .services__project2 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 19rem;
+        height: 35rem;
+        position: absolute;
+        left: 26rem;
+        top: 156rem;
+    }
+    
+    .services__project3 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 19rem;
+        height: 29rem;
+        position: absolute;
+        border-radius: 1rem;
+        left: 26rem;
+        top: 187rem;
+    }
+    
+
+}
+
+
+
+
+
+/* ======================= MEDIA QUERIES (SMALL DEVICES) ===================== */
+@media screen and (max-width: 600px) {
+    #services {
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+    
+            article {
+                @include gradientBackground;
+                padding: 1.5rem;
+                border-radius: 1rem;
+                display: grid;
+                gap: 1.5rem;
+                height: fit-content;
+                width: 23rem;
+                margin-top: 4rem;
+
+                a {
+                    color: aliceblue;
+                }
+    
+                i {
+                    font-size: 1.7rem;
+                }
+    
+                div {
+                    h4 {
+                        margin-bottom: 1rem;
+                    }
+                }
+            }  
+        }
+    }
+    
+    .services__projects {
+        margin-top: 4rem;
+        display: none;
+        grid-template-columns: 1fr;
+        gap: 8rem;
+    }
+    
+    .services__project1 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 25rem;
+        height: 16rem;
+        position: absolute;
+        border-radius: 1rem;
+        left: 33rem;
+        bottom: -59.5rem;
+    }
+    
+    .services__project2 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 25rem;
+        height: 16rem;
+        position: absolute;
+        left: 33rem;
+        bottom: -78.5rem;
+    }
+    
+    .services__project3 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 25rem;
+        height: 16rem;
+        position: absolute;
+        left: 33rem;
+        bottom: -98.2rem;
+    }
+    
+    .services__project4 {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 25rem;
+        height: 16rem;
+        position: absolute;
+        left: 33rem;
+        bottom: -117.2rem;
+        border-radius: 2rem;
+    }
+    
+    .services__project-image {
+        height: 20rem;
+        display: block;
+        border: 1rem solid var(--color-white);
+        overflow: hidden;
+        box-shadow: 0 0 1.6rem var(--color-primary-variant);
+        transition: all 400ms ease;
+    }
+    
+    .services__project-image:hover {
+        box-shadow: none;
+    }
+    
+    .services__project-image img {
+        transform: 0;
+        transition: all 12s ease;
+    }
+    
+    /* 18rem because project image height is 20rem + 1rem of border top and bottom */
+    .services__project-image:hover img {
+        transform: translateY(calc(-100% + 18rem));
+    }
+}
+
+/* ============================= MEDIA QUERIES (VERY SMALL DEVICES) ================================ */
+@media screen and (max-width: 391px) {
+    #services {
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+    
+            article {
+                @include gradientBackground;
+                padding: 1.5rem;
+                border-radius: 1rem;
+                display: grid;
+                gap: 1.5rem;
+                height: fit-content;
+                width: 21rem;
+                margin-top: 4rem;
+
+                a {
+                    color: aliceblue;
+                }
+    
+                i {
+                    font-size: 1.7rem;
+                }
+    
+                div {
+                    h4 {
+                        margin-bottom: 1rem;
+                    }
+                }
+            }  
+        }
+    }
+
+    
+}
+

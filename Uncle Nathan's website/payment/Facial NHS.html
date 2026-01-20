@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facial Aesthetics Survey</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2faff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .form-container {
+      background: #fff;
+      width: 90vw;
+      max-width: 900px;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    }
+    .progress-bar {
+      height: 10px;
+      background: #e0e0e0;
+      border-radius: 5px;
+      margin-bottom: 25px;
+      overflow: hidden;
+    }
+    .progress {
+      height: 100%;
+      background: #0077cc;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .step { display: none; }
+    .step.active { display: block; }
+    label {
+      font-weight: 600;
+      margin-top: 16px;
+      display: block;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+    textarea { resize: vertical; }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button[type="button"] {
+      background-color: #0077cc;
+      color: white;
+    }
+    button[type="submit"] {
+      background-color: #28a745;
+      color: white;
+    }
+    .summary {
+      white-space: pre-wrap;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+    @media (max-width: 600px) {
+      .form-container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="progress-bar"><div class="progress" id="progress"></div></div>
+
+  <form id="aestheticForm" action="https://formspree.io/f/mpwrowrv" method="POST">
+    <!-- Step 1 -->
+    <div class="step active">
+      <label>1. What facial aesthetic concern would you like to address?</label>
+      <select name="concern" required>
+        <option value="">-- Select --</option>
+        <option>Wrinkles or fine lines</option>
+        <option>Acne or acne scars</option>
+        <option>Uneven skin tone</option>
+        <option>Volume loss or sagging</option>
+        <option>Dark circles or puffiness</option>
+        <option>Other</option>
+      </select>
+
+      <label>2. How long have you had this concern?</label>
+      <select name="concern_duration" required>
+        <option value="">-- Select --</option>
+        <option>Less than 6 months</option>
+        <option>6-12 months</option>
+        <option>Over a year</option>
+        <option>All my life</option>
+      </select>
+
+      <div class="btn-group">
+        <span></span>
+        <button type="button" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step">
+      <label>3. What treatments have you tried in the past?</label>
+      <textarea name="past_treatments" rows="3"></textarea>
+
+      <label>4. What are your primary goals from treatment?</label>
+      <textarea name="treatment_goals" rows="3" required></textarea>
+
+      <div class="btn-group">
+        <button type="button" onclick="prevStep()">Back</button>
+        <button type="button" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step">
+      <label>5. Do you have any allergies or skin conditions?</label>
+      <textarea name="skin_conditions" rows="2"></textarea>
+
+      <label>6. What kind of treatments are you interested in?</label>
+      <input type="text" name="interested_treatments" placeholder="e.g., Botox, fillers, microneedling" required>
+
+      <label>7. How do you feel about facial treatments?</label>
+      <select name="comfort_level">
+        <option value="">-- Select --</option>
+        <option>Very comfortable</option>
+        <option>Somewhat comfortable</option>
+        <option>Nervous</option>
+        <option>Never tried it</option>
+      </select>
+
+      <div class="btn-group">
+        <button type="button" onclick="prevStep()">Back</button>
+        <button type="button" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step">
+      <label>8. Your full name:</label>
+      <input type="text" name="name" required>
+
+      <label>9. Your email address:</label>
+      <input type="email" name="email" required>
+
+      <label>10. Preferred contact method:</label>
+      <select name="contact_method" required>
+        <option value="">-- Select --</option>
+        <option>Email</option>
+        <option>Phone</option>
+        <option>WhatsApp</option>
+        <option>SMS</option>
+      </select>
+
+      <div class="btn-group">
+        <button type="button" onclick="prevStep()">Back</button>
+        <button type="button" onclick="showSummary()">Review Answers</button>
+      </div>
+    </div>
+
+    <!-- Step 5 (Summary) -->
+    <div class="step">
+      <div class="summary" id="summary"></div>
+      <div class="btn-group">
+        <button type="button" onclick="prevStep()">Back</button>
+        <button type="submit">Send to Gmail</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  const steps = document.querySelectorAll(".step");
+  const progress = document.getElementById("progress");
+  const form = document.getElementById("aestheticForm");
+  let current = 0;
+
+  function showStep(n) {
+    steps.forEach((step, index) => {
+      step.classList.toggle("active", index === n);
+    });
+    progress.style.width = `${(n / (steps.length - 1)) * 100}%`;
+  }
+
+  function nextStep() {
+    if (current < steps.length - 1) {
+      current++;
+      showStep(current);
+    }
+  }
+
+  function prevStep() {
+    if (current > 0) {
+      current--;
+      showStep(current);
+    }
+  }
+
+  function showSummary() {
+    const data = new FormData(form);
+    let summaryText = '';
+    for (let [key, value] of data.entries()) {
+      summaryText += `${key.replace(/_/g, ' ')}: ${value}\n`;
+    }
+    document.getElementById("summary").textContent = summaryText;
+    current++;
+    showStep(current);
+  }
+
+  showStep(current);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmetic Dentistry Survey</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2faff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .form-container {
+      background: #fff;
+      width: 90vw;
+      max-width: 900px;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    }
+    .progress-bar {
+      height: 10px;
+      background: #e0e0e0;
+      border-radius: 5px;
+      margin-bottom: 25px;
+      overflow: hidden;
+    }
+    .progress {
+      height: 100%;
+      background: #0077cc;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .step { display: none; }
+    .step.active { display: block; }
+    label {
+      font-weight: 600;
+      margin-top: 16px;
+      display: block;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+    textarea { resize: vertical; }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button[type="button"] {
+      background-color: #0077cc;
+      color: white;
+    }
+    button[type="submit"] {
+      background-color: #28a745;
+      color: white;
+    }
+    .summary {
+      white-space: pre-wrap;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+    @media (max-width: 600px) {
+      .form-container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="progress-bar"><div class="progress" id="progress"></div></div>
+
+  <form id="cosmeticForm" action="https://formspree.io/f/mpwrowrv" method="POST">
+    <!-- Step 1 -->
+    <div class="step active">
+      <label>1. What cosmetic dental concern are you most interested in?</label>
+      <select name="main_concern" required>
+        <option value="">-- Select --</option>
+        <option>Teeth whitening</option>
+        <option>Veneers</option>
+        <option>Braces or Invisalign</option>
+        <option>Smile makeover</option>
+        <option>Tooth bonding</option>
+        <option>Other</option>
+      </select>
+
+      <label>2. How satisfied are you with your current smile?</label>
+      <select name="smile_satisfaction" required>
+        <option value="">-- Select --</option>
+        <option>Very satisfied</option>
+        <option>Satisfied</option>
+        <option>Neutral</option>
+        <option>Dissatisfied</option>
+        <option>Very dissatisfied</option>
+      </select>
+
+      <div class="btn-group">
+        <span></span>
+        <button type="button" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step">
+      <label>3. What aspects of your smile would you like to improve?</label>
+      <textarea name="improvement_areas" rows="3" required></textarea>
+
+      <label>4. Have you had any previous cosmetic dental treatments?</label>
+      <textarea name="previous_treatments" rows="2"></textarea>
+
+      <div class="btn-group">
+        <button type="button" onclick="prevStep()">Back</button>
+        <button type="button" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step">
+      <label>5. Do you experience any discomfort when smiling or chewing?</label>
+      <select name="discomfort">
+        <option value="">-- Select --</option>
+        <option>Yes, often</option>
+        <option>Sometimes</option>
+        <option>No</option>
+      </select>
+
+      <label>6. What result are you hoping to achieve?</label>
+      <textarea name="desired_result" rows="2" required></textarea>
+
+      <label>7. When would you like to begin your treatment?</label>
+      <select name="treatment_start">
+        <option value="">-- Select --</option>
+        <option>As soon as possible</option>
+        <option>Within a month</option>
+        <option>In 1-3 months</option>
+        <option>Not sure yet</option>
+      </select>
+
+      <div class="btn-group">
+        <button type="button" onclick="prevStep()">Back</button>
+        <button type="button" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step">
+      <label>8. Your full name:</label>
+      <input type="text" name="name" required>
+
+      <label>9. Your email address:</label>
+      <input type="email" name="email" required>
+
+      <label>10. Preferred contact method:</label>
+      <select name="contact_method" required>
+        <option value="">-- Select --</option>
+        <option>Email</option>
+        <option>Phone</option>
+        <option>WhatsApp</option>
+        <option>SMS</option>
+      </select>
+
+      <div class="btn-group">
+        <button type="button" onclick="prevStep()">Back</button>
+        <button type="button" onclick="showSummary()">Review Answers</button>
+      </div>
+    </div>
+
+    <!-- Step 5 (Summary) -->
+    <div class="step">
+      <div class="summary" id="summary"></div>
+      <div class="btn-group">
+        <button type="button" onclick="prevStep()">Back</button>
+        <button type="submit">Send to Gmail</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  const steps = document.querySelectorAll(".step");
+  const progress = document.getElementById("progress");
+  const form = document.getElementById("cosmeticForm");
+  let current = 0;
+
+  function showStep(n) {
+    steps.forEach((step, index) => {
+      step.classList.toggle("active", index === n);
+    });
+    progress.style.width = `${(n / (steps.length - 1)) * 100}%`;
+  }
+
+  function nextStep() {
+    if (current < steps.length - 1) {
+      current++;
+      showStep(current);
+    }
+  }
+
+  function prevStep() {
+    if (current > 0) {
+      current--;
+      showStep(current);
+    }
+  }
+
+  function showSummary() {
+    const data = new FormData(form);
+    let summaryText = '';
+    for (let [key, value] of data.entries()) {
+      summaryText += `${key.replace(/_/g, ' ')}: ${value}\n`;
+    }
+    document.getElementById("summary").textContent = summaryText;
+    current++;
+    showStep(current);
+  }
+
+  showStep(current);
+</script>
+
+</body>
+</html>
